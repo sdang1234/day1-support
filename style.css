@@ -1,0 +1,151 @@
+:root {
+  --paper: #100f0e;
+  --ink: #fff9f2;
+  --copy: #dedad5;
+  --muted: #bdb6af;
+  --rule: #423d38;
+  --accent: #ffb471;
+  --display: "Barlow Semi Condensed", sans-serif;
+  --body: "Barlow", sans-serif;
+  --space-xs: .5rem;
+  --space-sm: .75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-page: clamp(2.5rem, 6vw, 5rem);
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("Barlow-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("Barlow-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("BarlowSemiCondensed-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+html, body { overflow-x: clip; }
+body {
+  background: var(--paper);
+  color: var(--copy);
+  margin: 0 auto;
+  max-width: 75rem;
+  padding-inline: var(--gutter);
+  font: 1.125rem/1.65 var(--body);
+  overflow-wrap: anywhere;
+}
+header, footer, header nav, .brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+}
+header, footer {
+  justify-content: space-between;
+  padding-block: var(--space-lg);
+  font-size: 1rem;
+}
+header { border-bottom: 1px solid var(--rule); }
+footer { border-top: 1px solid var(--rule); }
+header nav { column-gap: clamp(var(--space-sm), 4vw, var(--space-lg)); }
+nav a, footer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+header [aria-current] { font-weight: 600; text-decoration-thickness: 2px; }
+.brand {
+  min-height: 44px;
+  gap: var(--space-xs);
+  font: 600 1.75rem/1 var(--display);
+  text-decoration: none;
+}
+.edition {
+  border-inline-start: 1px solid var(--rule);
+  padding-inline-start: var(--space-xs);
+  color: var(--muted);
+  font: 1rem/1.4 var(--body);
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: var(--space-xl) var(--space-page);
+  padding-block: var(--space-page);
+}
+.intro p:not(.meta) { font-size: 1.375rem; line-height: 1.4; }
+.intro nav, address { margin-top: var(--space-lg); }
+address { font-style: normal; }
+.meta, address { color: var(--muted); }
+.meta, .notice { font-size: 1rem; }
+.notice { color: var(--accent); font-weight: 600; }
+h1, h2 {
+  min-width: 0;
+  overflow-wrap: break-word;
+  margin: 0;
+  font: 600 clamp(2.625rem, 5vw, 4rem)/1.06 var(--display);
+  color: var(--ink);
+  text-wrap: balance;
+  scroll-margin-top: var(--space-xl);
+}
+h2 { font-size: 1.75rem; line-height: 1.2; }
+h2:not(:first-child) { margin-top: var(--space-xl); }
+p, ol { margin: var(--space-md) 0 0; max-width: 65ch; }
+ol { padding-left: var(--space-lg); }
+p, li { text-wrap: pretty; }
+li + li { margin-top: var(--space-sm); }
+li::marker { color: var(--accent); font-weight: 600; }
+strong { color: var(--ink); font-weight: 600; }
+a {
+  color: var(--ink);
+  text-underline-offset: .24em;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+}
+a:hover, a:active, h2:target { color: var(--accent); }
+a:active { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip { display: inline-block; margin-top: var(--space-sm); }
+.skip:not(:focus) { position: absolute; transform: translateY(-200%); }
+
+@media (min-width: 58rem) and (min-height: 42rem) {
+  .intro { position: sticky; top: var(--space-xl); }
+}
+@media (max-width: 57.99rem) {
+  body { max-width: 40rem; }
+  main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 32rem) {
+  header { padding-block: var(--space-sm); }
+  header nav { width: 100%; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: color 120ms ease-out; }
+}
+@media print {
+  :root {
+    --paper: Canvas;
+    --ink: CanvasText;
+    --copy: CanvasText;
+    --muted: CanvasText;
+    --accent: CanvasText;
+    color-scheme: light;
+  }
+  header, nav, footer, .skip { display: none; }
+  body { max-width: none; padding: 0; font-size: 11pt; }
+  main { display: block; padding: 0; }
+  .intro { position: static; margin-bottom: var(--space-lg); }
+  h1, h2 { break-after: avoid; }
+}
